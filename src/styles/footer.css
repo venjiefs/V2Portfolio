@@ -1,0 +1,258 @@
+/* ===============================
+   FOOTER SECTION - DYNAMIC GRADIENT & ANIMATIONS (FINAL + GLOWING ICONS)
+=============================== */
+
+#footer {
+  padding: 4rem 0;
+  width: 100%;
+  color: var(--light);
+  position: relative;
+  overflow: hidden;
+  animation: footerFadeIn 1.2s ease-out forwards;
+
+  /* ✨ Animated gradient background */
+  background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a, #1e40af);
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+}
+
+/* Glow Layer */
+#footer::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05), transparent 70%);
+  animation: footerGlow 8s infinite ease-in-out alternate;
+  z-index: 0;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+  align-items: flex-start;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+  animation: slideUp 1.2s ease-out forwards;
+}
+
+/* ===============================
+   CONTENT ANIMATIONS
+=============================== */
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(25px);
+  animation: fadeUp 1s ease forwards;
+}
+
+.footer-col:nth-child(1) { animation-delay: 0.2s; }
+.footer-col:nth-child(2) { animation-delay: 0.4s; }
+.footer-col:nth-child(3) { animation-delay: 0.6s; }
+
+.footer-name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.footer-about {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.footer-about:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ===============================
+   SOCIAL ICONS (with Glow + Pulse)
+=============================== */
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-social-link:hover {
+  background-color: var(--primary);
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 0 15px var(--primary), 0 0 25px var(--primary);
+  animation: pulseGlow 1.5s infinite ease-in-out;
+}
+
+.footer-social-img {
+  width: 20px;
+  height: 20px;
+  z-index: 2;
+}
+
+/* Glowing ring effect */
+.footer-social-link::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.footer-social-link:hover::before {
+  opacity: 0.7;
+}
+
+/* ===============================
+   QUICK LINKS
+=============================== */
+.quick-link-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+.quick-link-list {
+  list-style: none;
+  padding: 0;
+}
+
+.quick-link-item {
+  margin-bottom: 0.75rem;
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: fadeInRight 0.8s ease forwards;
+}
+
+.quick-link-item:nth-child(1) { animation-delay: 0.4s; }
+.quick-link-item:nth-child(2) { animation-delay: 0.5s; }
+.quick-link-item:nth-child(3) { animation-delay: 0.6s; }
+.quick-link-item:nth-child(4) { animation-delay: 0.7s; }
+
+.quick-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.quick-link:hover {
+  color: var(--primary);
+  transform: translateX(5px);
+}
+
+/* ===============================
+   FOOTER BOTTOM
+=============================== */
+.footer-bottom {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 0.8s;
+}
+
+/* ===============================
+   ANIMATIONS
+=============================== */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes footerFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRight {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes footerGlow {
+  0% { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(1.15); opacity: 0.8; }
+}
+
+/* Neon pulse glow for icons */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px var(--primary), 0 0 25px var(--primary);
+    transform: scale(1.1);
+  }
+  50% {
+    box-shadow: 0 0 25px var(--secondary), 0 0 40px var(--secondary);
+    transform: scale(1.2);
+  }
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+=============================== */
+@media screen and (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .footer-col {
+    align-items: center;
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+
+  .quick-link-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #footer {
+    padding: 3rem 0;
+  }
+
+  .footer-name {
+    font-size: 1.4rem;
+  }
+
+  .quick-link-title {
+    font-size: 1.1rem;
+  }
+}

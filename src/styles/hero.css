@@ -1,0 +1,247 @@
+/* ===============================
+   HERO SECTION - NEXT-LEVEL & LIVELY
+=============================== */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 3rem 4rem;
+  z-index: 0;
+  color: var(--dark);
+  background: linear-gradient(135deg, #e6f0ff 0%, #f8fafc 100%);
+  animation: fadeIn 1s ease-out forwards;
+}
+
+/* --- Animated Gradient Waves Overlay --- */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #2563eb, #f59e0b, #3b82f6, #60a5fa, #2563eb);
+  background-size: 300% 300%;
+  filter: blur(100px);
+  opacity: 0.5;
+  z-index: -2;
+  animation: gradientWave 25s ease infinite;
+}
+
+/* --- Floating Light Orbs --- */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.25) 2px, transparent 2px),
+              radial-gradient(circle, rgba(255,255,255,0.2) 3px, transparent 3px),
+              radial-gradient(circle, rgba(255,255,255,0.15) 1.5px, transparent 1.5px);
+  background-size: 50px 50px, 80px 80px, 60px 60px;
+  animation: floatOrbs 40s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* --- Hero Badge --- */
+.hero-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, rgba(37,99,235,0.15), rgba(245,158,11,0.15));
+  color: var(--primary);
+  padding: 0.6rem 1.3rem;
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 10px rgba(37,99,235,0.2);
+  z-index: 2;
+}
+
+/* --- Title & Gradient Name --- */
+.hero-title {
+  font-size: 3.8rem;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-name {
+  background: linear-gradient(90deg, #2563eb 0%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 10px rgba(37, 99, 235, 0.2);
+  animation: gradientShift 6s ease infinite alternate;
+  margin-bottom: 1rem;
+  z-index: 2;
+}
+
+.hero-subtitle {
+  font-size: 1.8rem;
+  color: var(--gray);
+  margin-bottom: 2rem;
+  font-weight: 500;
+  z-index: 2;
+}
+
+/* --- Hero Text --- */
+.hero-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--dark);
+  opacity: 0.9;
+  margin-bottom: 2.5rem;
+  max-width: 700px;
+  z-index: 2;
+}
+
+/* --- CTA Buttons --- */
+.hero-cta {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  z-index: 2;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1.05rem;
+  transition: 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+}
+
+/* --- Primary CTA --- */
+.cta-button.primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+}
+.cta-button.primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.cta-button.primary:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
+}
+.cta-button.primary:hover::before { opacity: 1; }
+
+/* --- Secondary CTA --- */
+.cta-button.secondary {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  background: rgba(255,255,255,0.15);
+}
+.cta-button.secondary:hover {
+  background: rgba(37,99,235,0.1);
+  transform: translateY(-3px);
+}
+
+/* --- Scroll Indicator (Next-Level Lively) --- */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--light);
+  z-index: 3;
+  text-shadow: 0 0 4px rgba(37, 99, 235, 0.5);
+}
+
+.scroll-arrow {
+  position: relative;
+  width: 24px;
+  height: 36px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  margin-top: 0.5rem;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+  overflow: hidden;
+}
+
+.scroll-arrow::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(37, 99, 235, 0.8);
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.5);
+  animation: scrollArrowTrail 2s infinite;
+}
+
+.scroll-arrow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: rgba(37, 99, 235, 0.4);
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: scrollTrailParticles 2s infinite;
+}
+
+.hero-scroll-indicator span {
+  display: block;
+  margin-top: 0.5rem;
+  animation: bounce 2s infinite;
+}
+
+/* ===============================
+   ANIMATIONS
+=============================== */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gradientWave { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes floatOrbs { 0% { background-position: 0 0, 0 0, 0 0; } 100% { background-position: 100px 50px, -80px 100px, 50px -60px; } }
+@keyframes gradientShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+@keyframes pulseGlow { 0% { opacity: 0.5; transform: scale(1); } 100% { opacity: 1; transform: scale(1.1); } }
+@keyframes floatCard { 0% { transform: translateY(0px) rotateX(0deg); } 100% { transform: translateY(-10px) rotateX(1deg); } }
+@keyframes scrollArrowTrail { 0% { opacity: 1; top: 5px; } 50% { opacity: 0.5; top: 15px; } 100% { opacity: 0; top: 25px; } }
+@keyframes scrollTrailParticles { 0% { opacity: 0.6; top: 0; transform: translateX(-50%) scale(0.8); } 50% { opacity: 0.3; top: 12px; transform: translateX(-50%) scale(1); } 100% { opacity: 0; top: 24px; transform: translateX(-50%) scale(0.5); } }
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); } 40% { transform: translateY(-12px) translateX(-50%); } 60% { transform: translateY(-6px) translateX(-50%); } }
+
+/* ===============================
+   RESPONSIVE DESIGN
+=============================== */
+@media (max-width: 992px) {
+  .hero-title { font-size: 3rem; }
+  .hero-subtitle { font-size: 1.5rem; }
+}
+@media (max-width: 768px) {
+  .hero-title { font-size: 2.5rem; }
+  .hero-cta { flex-direction: column; gap: 1rem; }
+  .cta-button { width: 100%; }
+}
+@media (max-width: 480px) {
+  .hero-title { font-size: 2rem; }
+  .hero-subtitle { font-size: 1.1rem; }
+}

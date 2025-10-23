@@ -1,0 +1,223 @@
+/* ===============================
+   TECH SECTION - FUTURISTIC GLASSY 2.0
+=============================== */
+#tech {
+  position: relative;
+  background: radial-gradient(circle at top left, #0f172a 0%, #1a1c29 80%);
+  color: #f8fafc;
+  padding: 6rem 2rem;
+  overflow: hidden;
+  animation: gradientDrift 30s linear infinite;
+  z-index: 1;
+}
+
+/* === Soft Gradient Flow Overlay === */
+#tech::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(37,99,235,0.15), rgba(245,158,11,0.15), rgba(96,165,250,0.15));
+  background-size: 200% 200%;
+  animation: moveGradient 25s ease infinite;
+  filter: blur(60px);
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* === Glowing Particles (Subtle) === */
+#tech::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: softDrift 40s linear infinite;
+  z-index: 1;
+  opacity: 0.3;
+}
+
+/* --- Container --- */
+.tech-container {
+  position: relative;
+  z-index: 5;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* --- Section Title --- */
+.tech-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  background: linear-gradient(120deg, #60a5fa, #f59e0b, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  animation: gradientShift 6s ease infinite alternate;
+  margin-bottom: 1.2rem;
+}
+
+.tech-description {
+  font-size: 1.1rem;
+  color: #dbeafe;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  opacity: 0.9;
+  line-height: 1.8;
+}
+
+/* --- Categories Wrapper --- */
+.tech-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+/* --- Category Card --- */
+.tech-category {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 1.5rem;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: all 0.4s ease;
+}
+
+.tech-category::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: conic-gradient(from 90deg, #60a5fa, #f59e0b, #2563eb, #60a5fa);
+  filter: blur(100px);
+  opacity: 0.08;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tech-category:hover::before { opacity: 0.25; }
+.tech-category:hover {
+  transform: translateY(-8px) rotateX(5deg) rotateY(-3deg);
+  box-shadow: 0 12px 40px rgba(96,165,250,0.25);
+}
+
+/* --- Category Header --- */
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.category-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(96,165,250,0.15), rgba(245,158,11,0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease;
+}
+
+.category-icon svg {
+  width: 28px;
+  height: 28px;
+  color: #60a5fa;
+}
+
+.tech-category:hover .category-icon { transform: scale(1.15) rotate(5deg); }
+
+.category-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* --- Tech Grid --- */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* --- Tech Card --- */
+.tech-card {
+  background: rgba(255,255,255,0.04);
+  border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 1.5rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+}
+
+.tech-card:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(96,165,250,0.3);
+}
+
+/* --- Tech Icon --- */
+.tech-img-container {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17,18,27,0.9);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  animation: floatIcon 6s ease-in-out infinite;
+}
+
+.tech-img {
+  max-width: 100%;
+  height: auto;
+  filter: grayscale(30%);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.tech-card:hover .tech-img {
+  transform: scale(1.15);
+  filter: grayscale(0%);
+}
+
+.tech-name {
+  font-size: 1rem;
+  color: #f8fafc;
+  font-weight: 500;
+}
+
+/* ===============================
+   ANIMATIONS
+=============================== */
+@keyframes moveGradient { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+@keyframes gradientDrift { 0% { background-position: 0 0; } 100% { background-position: 100% 100%; } }
+@keyframes gradientShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+@keyframes softDrift { 0% { background-position: 0 0; } 100% { background-position: 80px 80px; } }
+@keyframes floatIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ===============================
+   RESPONSIVE DESIGN
+=============================== */
+@media (max-width: 992px) {
+  .tech-title { font-size: 2.4rem; }
+  .tech-category { padding: 2rem; }
+}
+
+@media (max-width: 768px) {
+  .tech-categories { grid-template-columns: 1fr; }
+  .tech-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+  .tech-card { padding: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .tech-title { font-size: 2rem; }
+  .tech-img-container { width: 45px; height: 45px; }
+}
